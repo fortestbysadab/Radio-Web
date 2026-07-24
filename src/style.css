@@ -868,13 +868,54 @@ kbd {
   text-transform: uppercase;
 }
 
-.filter-list {
+.filter-list,
+.filter-options-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+.filter-search-input {
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 11px 12px;
+  border: 1px solid rgba(82, 51, 26, 0.26);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 249, 226, 0.72);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: inset 0 2px 8px rgba(88, 53, 24, 0.08);
+}
+
+.filter-search-input::placeholder {
+  color: rgba(83, 55, 34, 0.58);
+}
+
+.filter-search-input:focus {
+  border-color: rgba(157, 47, 32, 0.55);
+  box-shadow: 0 0 0 3px rgba(196, 134, 55, 0.18), inset 0 2px 8px rgba(88, 53, 24, 0.08);
+}
+
+.filter-checkbox {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-empty-text {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border: 1px dashed rgba(82, 51, 26, 0.25);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .filter-item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;

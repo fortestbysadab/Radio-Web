@@ -115,12 +115,15 @@ export function getBitrateBuckets(stations) {
  */
 function bitrateInBucket(bitrate, bucket) {
   const b = parseInt(bitrate, 10) || 0;
-  switch (bucket) {
-    case '0-64': return b <= 64;
+  const normalizedBucket = String(bucket).replace(' kbps', '');
+
+  switch (normalizedBucket) {
+    case '0-64': return b > 0 && b <= 64;
     case '64-128': return b > 64 && b <= 128;
     case '128-192': return b > 128 && b <= 192;
     case '192-320': return b > 192 && b <= 320;
     case '320+': return b > 320;
+    case 'Unknown': return b === 0;
     default: return false;
   }
 }
@@ -159,7 +162,7 @@ export function filterStations(stations, filters) {
       const stationTags = s.tags
         ? s.tags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean)
         : [];
-      const hasTag = tags.some(tag => stationTags.includes(tag));
+      const hasTag = tags.some(tag => stationTags.includes(String(tag).toLowerCase()));
       if (!hasTag) {
         return false;
       }

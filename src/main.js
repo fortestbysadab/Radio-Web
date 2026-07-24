@@ -32,7 +32,8 @@ import {
   closeFilters,
   getActiveFilters,
   updateFilterOptions,
-  setFiltersChangeCallback
+  setFiltersChangeCallback,
+  clearFilters
 } from './filters.js';
 
 // ========================================
@@ -451,7 +452,7 @@ function setupHeaderEvents() {
     clearFiltersBtn.addEventListener('click', () => {
       favoritesOnly = false;
       favoritesToggle.classList.remove('header-btn--active');
-      onFiltersChange();
+      clearFilters();
     });
   }
 }
